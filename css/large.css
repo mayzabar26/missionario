@@ -1,0 +1,733 @@
+
+/*============= 1. CORES E CONFIGURAÇÕES GERAIS =============*/
+:root {
+    --background: #FFFCF5;
+    --surface: #FFFFFF;
+    --yellow: #EBA41B;
+    --yellow-light: #FFF3D2;
+    --yellow-soft: #FFF9EB;
+    --yellow-medium: #FCE4A1;
+    --yellow-dark: #B77A08;
+    --black: black;
+    --black-soft: #333333;
+    --text: #303030;
+    --text-soft: #77716A;
+    --border: #EAE2D5;
+    --success: #537B61;
+    --shadow: 0 8px 24px rgba(50, 38, 15, 0.045);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {scroll-behavior: smooth;}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+button, a {font: inherit;}
+
+button {cursor: pointer;}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--yellow-dark);
+    outline-offset: 3px;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/*============= 2. ESTRUTURA DO APLICATIVO =============*/
+.app {min-height: 100vh;}
+
+.sidebar {
+    width: 260px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px 16px;
+    background: var(--yellow);
+    border-right: 1px solid var(--border);
+    transition: transform 0.3s ease;
+}
+
+.main-content {
+    min-height: 100vh;
+    margin-left: 260px;
+    padding: 0 38px;
+}
+
+/*============= 3. MARCA =============*/
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin: 0 0 42px 8px;
+    color: var(--black);
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: var(--yellow-medium);
+    color: var(--black);
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.menu-label {
+    margin: 0 0 12px 10px;
+    color: var(--black);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+/*============= 4. LINKS DO MENU =============*/
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.nav-link {
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    
+    color: var(--black);
+    transition:
+        black 0.2s ease,
+        color 0.2s ease;
+        
+}
+
+.nav-link:hover {
+    background: var(--yellow-medium);
+    color: var(--black);
+}
+
+.nav-link.active {
+    background: var(--yellow-medium);
+    color: var(--black);
+    font-weight: 700;
+}
+
+.nav-icon {
+    width: 22px;
+    text-align: center;
+    font-size: 19px;
+}
+
+/*============= 5. RODAPÉ DO MENU E PERFIL =============*/
+.sidebar-bottom {
+    position: relative;
+    margin-top: auto;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 2px 0;
+    border-top: 1px solid var(--border);
+}
+
+.avatar {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--yellow-medium);
+    color: var(--black);
+    font-weight: 700;
+}
+
+.profile-info {
+    min-width: 0;
+    flex: 1;
+}
+
+.profile-info strong,
+.profile-info span {
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-info strong {font-size: 12px;}
+
+.profile-info span {
+    color: var(--black);
+    font-size: 10px;
+}
+
+.profile-menu {
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--black);
+    font-size: 22px;
+}
+
+.profile-menu:hover {
+    background: var(--yellow-soft);
+    color: var(--black);
+}
+
+.profile-dropdown {
+    position: absolute;
+    right: 0;
+    bottom: 62px;
+    left: 0;
+    z-index: 110;
+    padding: 6px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    box-shadow: var(--shadow);
+}
+
+.profile-dropdown button {
+    width: 100%;
+    padding: 10px;
+    border: 0;
+    border-radius: 7px;
+    background: white;
+    color: var(--text);
+    text-align: left;
+}
+
+.profile-dropdown button:hover {background: var(--yellow-soft);}
+
+/*============= 6. BARRA SUPERIOR =============*/
+.topbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    border-bottom: 1px solid var(--border);
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.breadcrumb strong {color: var(--black);}
+
+.notification-button {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: white;
+    color: var(--black);
+    font-size: 20px;
+}
+
+.notification-button:hover {
+    background: var(--yellow-soft);
+    border-color: var(--yellow-medium);
+}
+
+.notification-dot {
+    width: 7px;
+    height: 7px;
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    border: 1px solid white;
+    border-radius: 50%;
+    background: var(--yellow-dark);
+}
+
+.menu-toggle {
+    display: none;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    color: var(--black);
+    font-size: 19px;
+}
+
+/*============= 7. BOAS-VINDAS =============*/
+
+.welcome-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 35px 0 30px;
+}
+
+.eyebrow {
+    margin-bottom: 8px;
+    color: var(--yellow-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.welcome-section h1 {
+    color: var(--black);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(27px, 3vw, 37px);
+    font-weight: 500;
+    letter-spacing: -0.8px;
+    line-height: 1.25;
+}
+
+.wave {
+    color: var(--yellow-dark);
+    font-family: Arial, sans-serif;
+}
+
+.welcome-text {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 13px;
+}
+
+.week-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid #E4EBDD;
+    border-radius: 30px;
+    background: #F3F7F0;
+    color: #537B61;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.week-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6B956F;
+}
+
+/*============= 8. TÍTULOS DAS SEÇÕES =============*/
+.section {
+    margin-bottom: 34px;
+    scroll-margin-top: 25px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.section-heading h2 {
+    color: var(--black);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+.section-heading p {
+    margin-top: 4px;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.demo-label,
+.notice-count {
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--yellow-light);
+    color: #75500A;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/*============= 9. CARTÕES DE PROGRESSO =============*/
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.stat-card {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.stat-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.stat-icon {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--yellow-light);
+    color: #75500A;
+    font-size: 19px;
+}
+
+.stat-icon.pink {
+    background: #FFF0C2;
+    color: #75500A;
+}
+
+.stat-icon.gold {
+    background: #FCE8B6;
+    color: #75500A;
+}
+
+.stat-number {
+    margin: 15px 0 12px;
+    color: var(--black);
+    font-size: clamp(19px, 2vw, 26px);
+    letter-spacing: -0.6px;
+}
+
+.progress-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #F3EAD6;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: inherit;
+    background: var(--yellow);
+}
+
+.stat-footnote {
+    margin-top: 10px;
+    color: var(--text-soft);
+    font-size: 10px;
+}
+
+/*============= 10. ENCONTROS E TREINAMENTOS =============*/
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.content-card {
+    min-width: 0;
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 19px;
+}
+
+.card-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.card-icon.burgundy {
+    background: var(--yellow-light);
+    color: #75500A;
+}
+
+.card-icon.rose {
+    background: #FFF0C2;
+    color: #75500A;
+}
+
+.small-tag {
+    color: #8E857A;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+}
+
+.content-card h3 {
+    margin-bottom: 8px;
+    color: var(--black);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 21px;
+    font-weight: 500;
+}
+
+.card-description {
+    min-height: 43px;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.event-details {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 17px 0;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.primary-button,
+.secondary-button {
+    width: 100%;
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 11px 14px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 700;
+    transition:
+        black 0.2s ease,
+        color 0.2s ease;
+}
+
+.primary-button {
+    background: var(--yellow);
+    color: var(--black);
+}
+
+.primary-button:hover {background: #D9940F;}
+
+.secondary-button {
+    border-color: #E9D8AC;
+    background: white;
+    color: var(--black);
+}
+
+.secondary-button:hover {background: var(--yellow-soft);}
+
+.training-placeholder {
+    min-height: 84px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 17px 0;
+    padding: 15px;
+    border-radius: 10px;
+    background: var(--yellow-soft);
+    color: #766A56;
+    font-size: 11px;
+}
+
+.play-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--yellow-light);
+    color: var(--black);
+    font-size: 18px;
+}
+
+/*============= 11. AVISOS IMPORTANTES =============*/
+
+.notice-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 20px;
+    border: 1px solid #F0DCA9;
+    border-radius: 13px;
+    background: var(--yellow-soft);
+}
+
+.notice-icon {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--yellow-medium);
+    color: var(--black);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.notice-content {min-width: 0;}
+
+.notice-content strong {
+    color: var(--black);
+    font-size: 13px;
+}
+
+.notice-content p {
+    margin: 6px 0;
+    color: var(--text-soft);
+    font-size: 12px;
+}
+
+.notice-content span {
+    color: #8A795B;
+    font-size: 10px;
+}
+
+/*============= 12. ACESSO RÁPIDO =============*/
+.quick-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.quick-link {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: white;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.quick-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow-medium);
+    box-shadow: var(--shadow);
+}
+
+.quick-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--yellow-light);
+    color: #75500A;
+    font-size: 19px;
+}
+
+.quick-link > span:nth-child(2) {
+    min-width: 0;
+    flex: 1;
+}
+
+.quick-link strong,
+.quick-link small {
+    display: block;
+}
+
+.quick-link strong {
+    color: var(--black);
+    font-size: 11px;
+}
+
+.quick-link small {
+    margin-top: 4px;
+    color: var(--text-soft);
+    font-size: 10px;
+}
+
+.quick-arrow {color: var(--yellow-dark);}
+
+/*============= 13. RODAPÉ, MENSAGENS E UTILITÁRIOS =============*/
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 0 28px;
+    border-top: 1px solid var(--border);
+    color: var(--text-soft);
+    font-size: 10px;
+}
+
+.footer span:first-child {
+    color: var(--black);
+    font-weight: 700;
+}
+
+.toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 300;
+    max-width: min(360px, calc(100vw - 32px));
+    padding: 15px 18px;
+    border: 1px solid #5C430F;
+    border-radius: 12px;
+    background: var(--black);
+    color: white;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    font-size: 13px;
+}
+
+.hidden {display: none !important;}
+
+.sidebar-overlay {display: none;}

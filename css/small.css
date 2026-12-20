@@ -1,0 +1,113 @@
+/*============= 14. TABLETS E TELAS MENORES =============*/
+@media (max-width: 1100px) {
+    .main-content {
+        padding-right: 25px;
+        padding-left: 25px;
+    }
+
+    .sidebar {width: 235px;}
+
+    .main-content {margin-left: 235px;}
+
+    .stats-grid {grid-template-columns: repeat(2, minmax(0, 1fr));}
+
+    .progress-card {grid-column: 1 / -1;}
+
+    .quick-grid {grid-template-columns: 1fr;}
+}
+
+/*============= 15. CELULARES =============*/
+@media (max-width: 700px) {
+    .sidebar {
+        width: min(290px, 85vw);
+        transform: translateX(-100%);
+        box-shadow: none;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+        box-shadow: 12px 0 35px rgba(0, 0, 0, 0.12);
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 0 18px;
+    }
+
+    .menu-toggle {display: block;}
+
+    .topbar {min-height: 66px;}
+
+    .breadcrumb {
+        flex: 1;
+        gap: 6px;
+        font-size: 10px;
+    }
+
+    .notification-button {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+    }
+
+    .welcome-section {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 28px 0;
+    }
+
+    .welcome-section h1 {font-size: 29px;}
+
+    .section-heading h2 {font-size: 20px;}
+
+    .stats-grid,
+    .feature-grid {grid-template-columns: 1fr;}
+
+    .progress-card {grid-column: auto;}
+
+    .stat-card,
+    .content-card {padding: 19px;}
+
+    .quick-grid {grid-template-columns: 1fr;}
+
+    .demo-label {
+        max-width: 120px;
+        text-align: center;
+        line-height: 1.5;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .sidebar-overlay:not(.hidden) {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        background: rgba(25, 22, 17, 0.38);
+    }
+
+    .toast {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+/*============= 16. CELULARES MUITO ESTREITOS =============*/
+@media (max-width: 360px) {
+    .main-content {
+        padding-right: 12px;
+        padding-left: 12px;
+    }
+
+    .breadcrumb {font-size: 9px;}
+
+    .welcome-section h1 {font-size: 25px;}
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

@@ -1,0 +1,303 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Missionário | Painel principal</title>
+
+    <link rel="stylesheet" href="css/large.css">
+    <link rel="stylesheet" href="css/small.css">
+</head>
+
+<body>
+    <div class="app">
+
+        <!-- Menu lateral -->
+        <aside class="sidebar" id="sidebar">
+            <a href="#" class="brand">
+                <span class="brand-icon">M</span>
+                <span>Missionário</span>
+            </a>
+
+            <p class="menu-label">MENU PRINCIPAL</p>
+
+            <nav class="navigation">
+                <a href="#inicio" class="nav-link active">
+                    <span class="nav-icon">⌂</span>
+                    <span>Painel principal</span>
+                </a>
+
+                <a href="#encontros" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Meus encontros</span>
+                </a>
+
+                <a href="#treinamentos" class="nav-link">
+                    <span class="nav-icon">▷</span>
+                    <span>Treinamentos</span>
+                </a>
+
+                <a href="#acompanhamento" class="nav-link">
+                    <span class="nav-icon">◷</span>
+                    <span>Tracking missionário</span>
+                </a>
+
+                <a href="#relatorios" class="nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span>Acompanhamento semanal</span>
+                </a>
+
+                <a href="#grupo" class="nav-link">
+                    <span class="nav-icon">♧</span>
+                    <span>Meu grupo</span>
+                </a>
+
+                <a href="#calendario" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span>Calendário acadêmico</span>
+                </a>
+
+                <a href="#ferramentas" class="nav-link">
+                    <span class="nav-icon">↗</span>
+                    <span>Ferramentas e links</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">M</div>
+                    <div class="profile-info">
+                        <strong>Missionário</strong>
+                        <span>Conta de demonstração</span>
+                    </div>
+                    <button class="profile-menu" id="profileButton"
+                            aria-label="Abrir opções da conta">⋯</button>
+                </div>
+
+                <div class="profile-dropdown hidden" id="profileDropdown">
+                    <button type="button" id="profileOption">Meu perfil</button>
+                    <button type="button" id="preferencesOption">Preferências</button>
+                    <button type="button" id="logoutOption">Sair da conta</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Área principal -->
+        <main class="main-content" id="inicio">
+
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle"
+                        aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+                <div class="breadcrumb">
+                    <span>Missionário</span>
+                    <span>/</span>
+                    <strong>Painel principal</strong>
+                </div>
+
+                <button class="notification-button" id="notificationButton"
+                        aria-label="Ver notificações">
+                    ♧
+                    <span class="notification-dot"></span>
+                </button>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow" id="currentDate">SEU ESPAÇO MISSIONÁRIO</p>
+                    <h1>Olá, missionário! <span class="wave">♡</span></h1>
+                    <p class="welcome-text">
+                        Que sua semana seja produtiva e cheia de bons momentos.
+                    </p>
+                </div>
+
+                <div class="week-badge">
+                    <span class="week-dot"></span>
+                    Sua jornada continua
+                </div>
+            </section>
+
+            <!-- Resumo semanal -->
+            <section class="section" id="acompanhamento">
+                <div class="section-heading">
+                    <div>
+                        <h2>Seu progresso semanal</h2>
+                        <p>Acompanhe suas horas e sua meta da semana.</p>
+                    </div>
+                    <span class="demo-label">DADOS DE EXEMPLO</span>
+                </div>
+
+                <div class="stats-grid">
+                    <article class="stat-card progress-card">
+                        <div class="stat-top">
+                            <span>Horas concluídas</span>
+                            <span class="stat-icon">◷</span>
+                        </div>
+                        <div class="stat-number">
+                            <strong>5h 30min</strong>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 68.75%"></div>
+                        </div>
+                        <p class="stat-footnote">68,75% da meta semanal</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Meta semanal</span>
+                            <span class="stat-icon pink">◎</span>
+                        </div>
+                        <div class="stat-number">
+                            <strong>8h</strong>
+                        </div>
+                        <p class="stat-footnote">Meta ilustrativa configurável</p>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Horas restantes</span>
+                            <span class="stat-icon gold">↗</span>
+                        </div>
+                        <div class="stat-number">
+                            <strong>2h 30min</strong>
+                        </div>
+                        <p class="stat-footnote">Você está avançando!</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Encontro e treinamento -->
+            <section class="section">
+                <div class="section-heading">
+                    <div>
+                        <h2>Sua semana</h2>
+                        <p>Veja os próximos compromissos e atividades.</p>
+                    </div>
+                </div>
+
+                <div class="feature-grid">
+                    <article class="content-card" id="encontros">
+                        <div class="card-heading">
+                            <span class="card-icon burgundy">▦</span>
+                            <span class="small-tag">PRÓXIMO ENCONTRO</span>
+                        </div>
+
+                        <h3>Reunião do grupo</h3>
+                        <p class="card-description">
+                            Um momento para aprender, compartilhar e crescer juntos.
+                        </p>
+
+                        <div class="event-details">
+                            <span>◷</span>
+                            <span>Data e horário a definir</span>
+                        </div>
+
+                        <button class="primary-button" data-message="Os detalhes dos encontros serão adicionados nesta etapa do projeto.">
+                            Ver meus encontros <span>→</span>
+                        </button>
+                    </article>
+
+                    <article class="content-card training-card" id="treinamentos">
+                        <div class="card-heading">
+                            <span class="card-icon rose">▷</span>
+                            <span class="small-tag">TREINAMENTO DA SEMANA</span>
+                        </div>
+
+                        <h3>Aprender e praticar</h3>
+                        <p class="card-description">
+                            Acesse o conteúdo de treinamento e acompanhe seus estudos.
+                        </p>
+
+                        <div class="training-placeholder">
+                            <span class="play-icon">▷</span>
+                            <span>Seu próximo treinamento aparecerá aqui.</span>
+                        </div>
+
+                        <button class="secondary-button" data-message="A biblioteca de treinamentos será desenvolvida em uma próxima etapa.">
+                            Explorar treinamentos <span>→</span>
+                        </button>
+                    </article>
+                </div>
+            </section>
+
+            <!-- Avisos -->
+            <section class="section" id="avisos">
+                <div class="section-heading">
+                    <div>
+                        <h2>Avisos importantes</h2>
+                        <p>Informações que merecem sua atenção.</p>
+                    </div>
+                    <span class="notice-count">1 aviso</span>
+                </div>
+
+                <article class="notice-card">
+                    <div class="notice-icon">!</div>
+                    <div class="notice-content">
+                        <strong>Bem-vindo ao Missionário</strong>
+                        <p>
+                            Este é o espaço central para acompanhar encontros,
+                            treinamentos, atividades e comunicados do seu grupo.
+                        </p>
+                        <span>Mensagem de demonstração</span>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Acesso rápido -->
+            <section class="section" id="ferramentas">
+                <div class="section-heading">
+                    <div>
+                        <h2>Acesso rápido</h2>
+                        <p>Encontre facilmente as áreas do aplicativo.</p>
+                    </div>
+                </div>
+
+                <div class="quick-grid">
+                    <a href="#relatorios" class="quick-link">
+                        <span class="quick-icon">▤</span>
+                        <span>
+                            <strong>Relatório semanal</strong>
+                            <small>Registrar seu acompanhamento</small>
+                        </span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+
+                    <a href="#grupo" class="quick-link">
+                        <span class="quick-icon">♧</span>
+                        <span>
+                            <strong>Meu grupo</strong>
+                            <small>Consultar informações do grupo</small>
+                        </span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+
+                    <a href="#calendario" class="quick-link">
+                        <span class="quick-icon">▦</span>
+                        <span>
+                            <strong>Calendário acadêmico</strong>
+                            <small>Consultar blocos e datas</small>
+                        </span>
+                        <span class="quick-arrow">→</span>
+                    </a>
+                </div>
+            </section>
+
+            <footer class="footer">
+                <span>Missionário</span>
+                <span>Um espaço para organizar e acompanhar sua jornada.</span>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- Fundo do menu no celular -->
+    <div class="sidebar-overlay hidden" id="sidebarOverlay"></div>
+
+    <!-- Área de mensagens do JavaScript -->
+    <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="js/script.js" defer></script>
+</body>
+</html>
