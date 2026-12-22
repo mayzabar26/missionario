@@ -221,13 +221,13 @@ button:disabled {cursor: not-allowed; opacity: 0.6;}
     height: 42px;
     border: 1px solid var(--border);
     border-radius: 12px;
-    background: var(--yellow);
+    background: var(--white);
     color: var(--black);
     font-size: 19px;
     transition: background-01 0.2s ease;
 }
 
-.icon-button:hover {background: var(--yellow-soft);}
+.icon-button:hover {background: var(--yellow-medium);}
 .menu-toggle {display: none;}
 
 .notification-dot {
@@ -238,7 +238,7 @@ button:disabled {cursor: not-allowed; opacity: 0.6;}
     height: 8px;
     border: 2px solid white;
     border-radius: 50%;
-    background: var(--yellow-dark);
+    background: var(--danger);
 }
 
 .profile-wrapper {position: relative;}
@@ -246,7 +246,7 @@ button:disabled {cursor: not-allowed; opacity: 0.6;}
 .profile-button {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 20px;
     padding: 4px 0 4px 4px;
     border: none;
     background: transparent;
@@ -259,8 +259,9 @@ button:disabled {cursor: not-allowed; opacity: 0.6;}
     width: 41px;
     height: 41px;
     border-radius: 50%;
-    background: var(--yellow);
-    color: var(--white);
+    border: 1px solid var(--border);
+    background: var(--white);
+    color: var(--black);
     font-size: 17px;
     font-weight: 800;
 }
